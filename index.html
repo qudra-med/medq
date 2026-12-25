@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MedQ question bank</title><meta name="claude:search" content="MedQ is a medical question bank where you add your own multiple-choice questions and practise them in tutor or timed blocks, with notes, flashcards and performance tracking.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Medora question bank</title><meta name="claude:search" content="Medora is a medical question bank where you add your own multiple-choice questions and practise them in tutor or timed blocks, with notes, flashcards and performance tracking.">
 <style>
 :root{--navy:#102a43;--blue:#176b87;--teal:#22a6a1;--ink:#243746;--muted:#718096;--line:#e5ebf0;--bg:#f5f8fa;--soft:#eaf4f6;--green:#218568;--red:#bf5151}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}
@@ -8,18 +8,18 @@
 @media(max-width:900px){.app{grid-template-columns:205px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.content{padding:22px}.grid{grid-template-columns:1fr}}
 @media(max-width:700px){.exam-layout{grid-template-columns:1fr}.exam-side{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}}@media(max-width:650px){.app{display:block}.sidebar{display:none;position:fixed;z-index:5;inset:0 auto 0 0;width:250px}.sidebar.open{display:flex}.topbar{padding:0 14px}.mobile-menu{display:block}.content{padding:21px 13px}.filters{grid-template-columns:1fr}.stats{gap:8px}.card{padding:14px}}
 #logoutBtn{display:none}:root{color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}</style></head><body>
-<div id="authView" class="auth-wrap"><div class="auth-card"><div class="brand"><div class="logo">M</div> MedQ</div>
-<div id="loginPanel"><h1>Welcome back</h1><p class="muted">Sign in to continue your study.</p><form id="loginForm"><div class="field"><label>Email</label><input id="loginEmail" type="email" required autocomplete="username"></div><div class="field"><label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password"></div><button class="btn block" type="submit">Sign in</button></form><div class="auth-switch">New to MedQ? <button class="link" id="showRegister">Create an account</button></div></div>
+<div id="authView" class="auth-wrap"><div class="auth-card"><div class="brand"><div class="logo">M</div> Medora</div>
+<div id="loginPanel"><p><b>Medora, the destination for any med student 🩺</b></p><h1>Welcome back</h1><p class="muted">Sign in to continue your study.</p><form id="loginForm"><div class="field"><label>Email</label><input id="loginEmail" type="email" required autocomplete="username"></div><div class="field"><label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password"></div><button class="btn block" type="submit">Sign in</button></form><div class="auth-switch">New to Medora? <button class="link" id="showRegister">Create an account</button></div></div>
 <div id="registerPanel" class="hidden"><h1>Create your account</h1><p class="muted">Your personal medical question bank.</p><form id="registerForm"><div class="field"><label>Full name</label><input id="regName" required minlength="2"></div><div class="field"><label>Email</label><input id="regEmail" type="email" required></div><div class="field"><label>Password (at least 10 characters)</label><input id="regPassword" type="password" minlength="10" required></div><button class="btn block" type="submit">Create account</button></form><div class="auth-switch">Already registered? <button class="link" id="showLogin">Sign in</button></div></div>
 <p id="authError" class="muted" style="color:#b44;margin-top:12px"></p></div></div>
 <div id="appView" class="app hidden">
-<aside class="sidebar" id="sidebar"><div class="brand"><div class="logo">M</div> MedQ</div><div><div class="nav-label">Workspace</div><nav>
+<aside class="sidebar" id="sidebar"><div class="brand"><div class="logo">M</div> Medora</div><div><div class="nav-label">Workspace</div><nav>
 <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button><button class="nav-btn" data-page="qbank"><span class="nav-icon">☷</span>Question Bank</button><button class="nav-btn" data-page="review">Review center</button><button class="nav-btn" data-page="performance"><span class="nav-icon">▥</span>Performance</button><button class="nav-btn" data-page="flags"><span class="nav-icon">⚑</span>Marked questions</button></nav></div>
 <div id="adminNav" class="hidden"><div class="nav-label">Management</div><nav><button class="nav-btn" data-page="admin"><span class="nav-icon">＋</span>Admin · Questions</button></nav></div>
 <div class="sidebar-foot">Medical learning workspace<br>Study with purpose. Track your progress.</div></aside>
 <main class="main"><header class="topbar"><div class="row"><button class="mobile-menu" id="menu">☰</button><span class="crumb" id="crumb">Workspace / Dashboard</span></div><div class="profile"><span id="userName">Student</span><div class="avatar" id="userAvatar">S</div><button class="btn secondary" id="logoutBtn">Sign out</button></div></header>
 <div class="content">
-<section class="page active" id="dashboard"><h1>Dashboard</h1><p class="sub">Your study activity and progress.</p><div class="stats"><div class="card"><div class="stat-label">Questions answered</div><div class="stat-num" id="sAnswered">0</div></div><div class="card"><div class="stat-label">Accuracy</div><div class="stat-num" id="sAccuracy">—</div></div><div class="card"><div class="stat-label">Available questions</div><div class="stat-num" id="sAvailable">0</div></div><div class="card"><div class="stat-label">Marked questions</div><div class="stat-num" id="sMarked">0</div></div></div>
+<section class="page active" id="dashboard"><h1>Medora 🧬</h1><p class="sub">Be the best by test 👌🏻</p><div class="stats"><div class="card"><div class="stat-label">Questions answered</div><div class="stat-num" id="sAnswered">0</div></div><div class="card"><div class="stat-label">Accuracy</div><div class="stat-num" id="sAccuracy">—</div></div><div class="card"><div class="stat-label">Available questions</div><div class="stat-num" id="sAvailable">0</div></div><div class="card"><div class="stat-label">Marked questions</div><div class="stat-num" id="sMarked">0</div></div></div>
 <div class="grid"><div class="card"><h2>Performance by subject</h2><div id="subjectStats" class="empty">No study data yet.</div></div><div class="card"><h2>Get started</h2><div class="empty"><b>Choose your next study session</b><br>Use the Question Bank to filter available content and start practicing.</div><div class="row" style="margin-top:14px"><button class="btn" onclick="navigate('qbank')">Open question bank</button></div></div></div></section>
 <section class="page" id="qbank"><h1>Question Bank</h1><p class="sub">Choose filters and start a practice block.</p><div class="card"><div class="filters">
 <div class="field"><label>Subject</label><select id="fSubject"><option value="">All subjects</option></select></div><div class="field"><label>System</label><select id="fSystem"><option value="">All systems</option></select></div><div class="field"><label>Difficulty</label><select id="fDifficulty"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div><div class="field"><label>Question status</label><select id="fStatus"><option value="">All questions</option><option value="unused">Unanswered</option><option value="incorrect">Incorrect</option><option value="marked">Marked</option></select></div><div class="field"><label>Question count</label><select id="fCount"><option>10</option><option>20</option><option>40</option><option value="all">All available</option></select></div><div class="field"><label>Mode</label><select id="fMode"><option value="tutor">Tutor mode</option><option value="timed">Timed mode</option></select></div></div><div class="between"><span class="muted" id="matchCount">Loading question bank…</span><button class="btn" id="startBtn">Start session</button></div></div><div id="session" class="card hidden" style="margin-top:15px"></div></section>
@@ -87,7 +87,7 @@ $('registerForm').onsubmit=async e=>{e.preventDefault();try{await api('/api/auth
 $('logoutBtn').onclick=async()=>{try{await api('/api/auth/logout',{method:'POST'});location.reload()}catch(e){toast(e.message)}};
 function navigate(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===name));let labels={dashboard:'Dashboard',qbank:'Question Bank',performance:'Performance',review:'Review center',flags:'Marked questions',admin:'Question management'};$('crumb').textContent='Workspace / '+labels[name];$('sidebar').classList.remove('open');if(name==='dashboard')loadStats();if(name==='qbank')loadQuestions();if(name==='performance')loadHistory();if(name==='review')loadReview();if(name==='flags')loadFlags();if(name==='admin')loadAdminQuestions()}
 document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>navigate(b.dataset.page));$('menu').onclick=()=>$('sidebar').classList.toggle('open');
-async function boot(){try{const me=await api('/api/auth/me');if(!me.user){$('authView').classList.remove('hidden');$('appView').classList.add('hidden');return}currentUser=me.user;$('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('userName').textContent=currentUser.displayName;$('userAvatar').textContent=(currentUser.displayName||'S').charAt(0).toUpperCase();$('adminNav').classList.toggle('hidden',currentUser.role!=='admin');await loadStats();}catch(e){$('authView').classList.remove('hidden');authError('Could not connect to the MedQ server. Please refresh.')}} 
+async function boot(){try{const me=await api('/api/auth/me');if(!me.user){$('authView').classList.remove('hidden');$('appView').classList.add('hidden');return}currentUser=me.user;$('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('userName').textContent=currentUser.displayName;$('userAvatar').textContent=(currentUser.displayName||'S').charAt(0).toUpperCase();$('adminNav').classList.toggle('hidden',currentUser.role!=='admin');await loadStats();}catch(e){$('authView').classList.remove('hidden');authError('Could not connect to the Medora server. Please refresh.')}} 
 async function loadStats(){try{let s=await api('/api/stats');$('sAnswered').textContent=s.answered;$('sAccuracy').textContent=s.accuracy===null?'—':s.accuracy+'%';$('sAvailable').textContent=s.available;$('sMarked').textContent=s.marked;$('subjectStats').className=s.bySubject.length?'':'empty';$('subjectStats').innerHTML=s.bySubject.length?s.bySubject.map(x=>`<div style="margin:12px 0"><div class="between"><b>${esc(x.subject)}</b><span class="muted">${x.correct}/${x.answered} correct</span></div><div class="progress"><i style="width:${x.answered?Math.round(x.correct/x.answered*100):0}%"></i></div></div>`).join(''):'No study data yet.'}catch(e){toast(e.message)}}
 async function loadQuestions(){try{const params=new URLSearchParams();[['subject','fSubject'],['system','fSystem'],['difficulty','fDifficulty'],['status','fStatus']].forEach(([k,id])=>{if($(id).value)params.set(k,$(id).value)});let data=await api('/api/questions?'+params);questions=data.questions;$('matchCount').textContent=questions.length+' questions available';let subjects=[...new Set(questions.map(q=>q.subject))],systems=[...new Set(questions.map(q=>q.system).filter(Boolean))];fillSelect('fSubject',subjects,'All subjects');fillSelect('fSystem',systems,'All systems')}catch(e){toast(e.message)}}
 function fillSelect(id,values,placeholder){let el=$(id),old=el.value;el.innerHTML=`<option value="">${placeholder}</option>`+values.map(v=>`<option>${esc(v)}</option>`).join('');if(values.includes(old))el.value=old}
@@ -187,7 +187,7 @@ async function loadAdminQuestions(){try{let d=await api('/api/questions');$('adm
 window.editAdminQuestion=async id=>{try{let d=await api('/api/admin/questions');let q=d.questions.find(x=>x.id===id);if(!q)return;$('qEditId').value=q.id;$('qStem').value=q.stem;$('qSubject').value=q.subject;$('qSystem').value=q.system||'';$('qDifficulty').value=q.difficulty;q.choices.forEach((v,i)=>$('q'+['A','B','C','D','E'][i]).value=v);$('qCorrect').value=q.correctIndex;$('qExplanation').value=q.explanation||'';$('formHeading').textContent='Edit question';$('questionForm').scrollIntoView({behavior:'smooth'});}catch(e){toast(e.message)}};
 window.deleteAdminQuestion=async id=>{if(!ask('Archive this question? Existing attempt history is retained.'))return;try{await api(`/api/admin/questions/${id}`,{method:'DELETE'});toast('Question archived');loadAdminQuestions();loadStats()}catch(e){toast(e.message)}};
 async function init(){await boot();}
-</script><script>/* MedQ exam tools: exam screen, timed mode, highlight, strikeout, labs, calculator, notes, import */
+</script><script>/* Medora exam tools: exam screen, timed mode, highlight, strikeout, labs, calculator, notes, import */
 (()=>{
 let list=null,picks={},spent={},hl={},struck={},cur=null,since=0,size=15,busy=false,pen=false,paint=null,wait=0;
 document.addEventListener('selectionchange',()=>{clearTimeout(wait);if(pen)wait=setTimeout(()=>paint&&paint(),700)});
@@ -285,7 +285,7 @@ $('importFile').onchange=async e=>{
   e.target.value='';
 };
 })();
-</script><script>/* MedQ previous tests (suspend / resume) and answer percentages */
+</script><script>/* Medora previous tests (suspend / resume) and answer percentages */
 (()=>{
 let owner=null,testId=null,done=false,queue=Promise.resolve();
 const render0=renderQuestion,finish0=finishSession,submit0=submitAnswer,detail0=showReviewDetail,nav0=navigate;
@@ -342,7 +342,7 @@ async function open(t){
   }catch(e){toast(e.message)}
 }
 })();
-</script><script>/* MedQ create-test screen, notebook, system analytics, progress reset */
+</script><script>/* Medora create-test screen, notebook, system analytics, progress reset */
 (()=>{
 let pool=[];const nav=navigate;
 document.querySelector('#qbank > .card:not(#session)').classList.add('hidden');
@@ -402,7 +402,7 @@ $('resetAll').onclick=async()=>{
   try{await api('/api/progress',{method:'DELETE'});toast('Progress reset');loadStats();navigate('performance')}catch(e){toast(e.message)}
 };
 })();
-</script><script>/* MedQ question images and flashcards */
+</script><script>/* Medora question images and flashcards */
 (()=>{
 const render=renderQuestion,submit=submitAnswer,detail=showReviewDetail,nav=navigate;
 const safe=s=>/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s||'');
@@ -464,7 +464,7 @@ navigate=function(name){nav(name);
   if(name==='admin')api('/api/questions').then(d=>$('mQ').innerHTML=d.questions.map(q=>`<option value="${q.id}">#${q.id} ${esc(q.stem.slice(0,50))}</option>`).join('')).catch(e=>toast(e.message));
 };
 })();
-</script><script>/* MedQ paste-to-add, search, dark mode, backup */
+</script><script>/* Medora paste-to-add, search, dark mode, backup */
 (()=>{
 document.head.insertAdjacentHTML('beforeend',`<style>
 html.dark{--bg:#0f1a23;--ink:#dbe5ec;--navy:#dbe5ec;--line:#2b3d4c;--muted:#93a7b6;--soft:#1d3140;color-scheme:dark}
@@ -523,7 +523,7 @@ if(typeof DB!=='undefined'){
   $('bkLoad').onclick=()=>{try{const d=JSON.parse($('bk').value);if(!Array.isArray(d.q)||!Array.isArray(d.a))throw 0;if(!ask('Replace everything on this device with the backup?'))return;DB=d;localStorage.setItem(KEY,JSON.stringify(d));toast('Restored');loadStats();loadAdminQuestions()}catch{toast('This is not a valid backup.')}};
 }
 })();
-</script><script>/* MedQ: edit explanation while solving, daily activity and streak */
+</script><script>/* Medora: edit explanation while solving, daily activity and streak */
 (()=>{
 const render=renderQuestion,submit=submitAnswer,stats=loadStats;
 function editButton(){
@@ -556,7 +556,7 @@ loadStats=async function(){
   }catch(e){toast(e.message)}
 };
 })();
-</script><script>/* MedQ exam layout: top bar, bottom bar, result strip, side image */
+</script><script>/* Medora exam layout: top bar, bottom bar, result strip, side image */
 (()=>{
 const render=renderQuestion,submit=submitAnswer;
 document.head.insertAdjacentHTML('beforeend',`<style>
@@ -663,11 +663,11 @@ function dna3d(){const el=document.getElementById('g3d');if(!el||!window.THREE)r
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   (function loop(){if(!el.isConnected){r.dispose();r.forceContextLoss();return}if(!still&&drag==null)g.rotation.y+=.008;if(!still){o.rotation.y-=.005;virus.rotation.y+=.02;cells.forEach(c=>c.rotation.x+=.01)}r.render(sc,cam);requestAnimationFrame(loop)})()}
 function flame(streak,today){const state=today?'lit':streak?'risk':'off';
-  const msg=today?'برافو! حافظت على الشعلة النهارده.':streak?'الشعلة هتنطفي! حل سؤال قبل ما اليوم يخلص.':'حل أول سؤال وولّع الشعلة.';
+  const msg=today?'Great job! You kept your flame alive today.':streak?'Your flame is about to go out! Solve a question before the day ends.':'Solve your first question to light the flame.';
   return `<div class="card streak"><svg class="flame ${state}" viewBox="0 0 64 80" width="64" height="80" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffd23f"/><stop offset=".5" stop-color="#ff7a18"/><stop offset="1" stop-color="#e11d2e"/></linearGradient></defs>
     <path fill="url(#fg)" d="M33 2C36 20 58 28 58 51a26 27 0 0 1-52 0C6 39 13 31 19 25c0 9 4 13 8 14C22 24 28 12 33 2Z"/><path fill="#ffe66d" d="M32 38c3 11 14 15 14 26a14 13 0 0 1-28 0c0-7 4-11 7-14 1 5 3 7 5 7-2-8 0-13 2-19Z"/><ellipse cx="32" cy="67" rx="7" ry="8" fill="#fff8d6"/></svg>
-    <div dir="rtl"><strong>${streak} يوم ستريك</strong><br>${msg}</div></div>`}
-by('dashboard').querySelector('.sub').insertAdjacentHTML('afterend','<div class="hero3d"><div><h2>أهلاً يا دكتور 👋</h2><p>قُدرة 💪🏻 منصة طلاب طب المنصورة</p></div><div id="g3d"></div></div><div id="flame3d"></div>');
+    <div dir="ltr"><strong>${streak}-day streak</strong><br>${msg}</div></div>`}
+by('dashboard').querySelector('.sub').insertAdjacentHTML('afterend','<div class="hero3d"><div><h2>Welcome, Doctor 👋</h2><p>Medora, the destination for any med student 🩺</p></div><div id="g3d"></div></div><div id="flame3d"></div>');
 const older=loadStats;
 loadStats=async function(){await older();const b=document.querySelectorAll('#daily b');by('flame3d').innerHTML=flame(+(b[1]?.textContent||0),+(b[0]?.textContent||0))};
 addEventListener('pointermove',e=>document.querySelectorAll('.stats .card').forEach(c=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -702,4 +702,73 @@ boot()})();
   b.type='button';b.onclick=go;f.addEventListener('keydown',e=>{if(e.key==='Enter')go(e)})});
 </script>
 <script>if(!window.THREE)document.body.insertAdjacentHTML('afterbegin','<p dir="rtl" style="position:fixed;bottom:0;left:0;right:0;z-index:99;margin:0;padding:10px;background:#ffec8a;color:#222;text-align:center">الرسومات محتاجة نت. افتح الملف من Chrome أو Safari وأنت متصل بالإنترنت.</p>')</script>
+<style>
+.pf-rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:16px}
+.pf-ring{width:150px;height:150px;border-radius:50%;margin:8px auto 16px;display:grid;place-items:center}
+.pf-ring div{width:122px;height:122px;border-radius:50%;background:#fff;color:#172b4d;display:grid;place-content:center;text-align:center}
+.pf-ring b{font-size:26px}
+.pf-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #8883}
+.pf-wrap{overflow-x:auto}.pf-wrap table{width:100%;border-collapse:collapse;min-width:520px}
+.pf-wrap th,.pf-wrap td{text-align:start;padding:10px 8px;border-bottom:1px solid #8883}
+#perfPro>.card{margin-bottom:16px}
+</style>
+<script>
+(()=>{
+const pending={},api0=api;
+document.addEventListener('change',e=>{const m=/^answerChoice(\d+)$/.exec(e.target.id),q=sessionQuestions[sessionIndex];if(m&&q&&!(q.id in pending))pending[q.id]=+m[1]});
+api=async function(url,opts={}){
+  const r=await api0(url,opts);
+  if(url==='/api/attempts'&&opts.method==='POST'){const id=JSON.parse(opts.body).questionId;if(id in pending){DB.a.at(-1).first=pending[id];delete pending[id];try{localStorage.setItem(KEY,JSON.stringify(DB))}catch{}}}
+  return r;
+};
+document.querySelector('#performance h1').insertAdjacentHTML('afterend','<div id="perfPro"></div>');
+const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
+const row=(k,v)=>`<div class="pf-row"><span>${k}</span><b>${v}</b></div>`;
+const ring=(p,label,color,rest)=>`<div class="pf-ring" style="background:conic-gradient(${color} ${p}%,${rest} 0)"><div><b>${p}%</b><span>${label}</span></div></div>`;
+const table=(head,rows)=>`<div class="pf-wrap"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.join('')}</table></div>`;
+function draw(){
+  const live=DB.q.filter(q=>!q.off),byId=new Map(live.map(q=>[q.id,q]));
+  const att=DB.a.filter(a=>byId.has(a.question_id)),done=DB.tests.filter(t=>t.status==='completed');
+  const omitted=done.flatMap(t=>t.state.ids.filter(id=>!t.state.answers[id]&&byId.has(id)));
+  const ok=att.filter(a=>a.is_correct).length,used=new Set(att.map(a=>a.question_id)).size;
+  let ci=0,ic=0,ii=0;
+  att.forEach(a=>{if(a.first===undefined||a.first===a.selected_index)return;const c=byId.get(a.question_id).correctIndex;if(a.first===c)ci++;else if(a.is_correct)ic++;else ii++});
+  const subs={};
+  live.forEach(q=>{(subs[q.subject]||(subs[q.subject]={total:0,used:new Set(),n:0,c:0,o:0})).total++});
+  att.forEach(a=>{const x=subs[byId.get(a.question_id).subject];x.used.add(a.question_id);x.n++;x.c+=a.is_correct});
+  omitted.forEach(id=>subs[byId.get(id).subject].o++);
+  const subRows=Object.entries(subs).sort().map(([name,x])=>{const p=pct(x.c,x.n);return `<tr><td><b>${esc(name)}</b><div class="progress"><i style="width:${p}%"></i></div></td><td>${x.used.size}/${x.total}</td><td>${x.c} (${p}%)</td><td>${x.n-x.c} (${x.n?pct(x.n-x.c,x.n):0}%)</td><td>${x.o}</td></tr>`});
+  let last='<div class="empty">Finish a test to see its results here.</div>';
+  if(done.length){
+    const s=done[0].state,ans=Object.values(s.answers),score=pct(ans.filter(a=>a.correct).length,s.ids.length);
+    const rows=s.ids.filter(id=>byId.has(id)).map(id=>{const q=byId.get(id),a=s.answers[id],t=att.filter(x=>x.question_id===id).at(-1);return `<tr><td style="color:var(--${a?(a.correct?'green':'red'):'muted'})">${a?(a.correct?'Correct':'Incorrect'):'Omitted'}</td><td>${esc(q.subject)}</td><td>${esc(q.system||'General')}</td><td>${a&&t?t.elapsed_seconds+' sec':'—'}</td></tr>`});
+    last=`<div class="between"><b>Your score ${score}%</b><span class="muted">${s.mode==='timed'?'Timed':'Tutor'} mode, ${s.ids.length} questions</span></div><div class="progress"><i style="width:${score}%"></i></div>`+table(['Result','Subject','System','Time spent'],rows);
+  }
+  const avg=att.length?Math.round(att.reduce((t,a)=>t+a.elapsed_seconds,0)/att.length):0;
+  $('perfPro').innerHTML=`<div class="pf-rings">
+<div class="card"><h2>Your score</h2>${ring(pct(ok,att.length),'Correct','var(--green)',att.length?'var(--red)':'#8883')}${row('Total correct',ok)}${row('Total incorrect',att.length-ok)}${row('Total omitted',omitted.length)}${row('Average time per answer',avg+' sec')}</div>
+<div class="card"><h2>QBank usage</h2>${ring(pct(used,live.length),'Used','#12a5d8','#8883')}${row('Used questions',used)}${row('Unused questions',live.length-used)}${row('Total questions',live.length)}</div>
+<div class="card"><h2>Answer changes</h2>${row('Correct to incorrect',ci)}${row('Incorrect to correct',ic)}${row('Incorrect to incorrect',ii)}<h2 style="margin-top:20px">Test count</h2>${row('Tests created',DB.tests.length)}${row('Tests completed',done.length)}${row('Suspended tests',DB.tests.length-done.length)}</div></div>
+<div class="card"><h2>Reports by subject</h2>${table(['Subject','Usage','Correct','Incorrect','Omitted'],subRows)}</div>
+<div class="card"><h2>Latest test results</h2>${last}</div>`;
+}
+const nav1=navigate;
+navigate=function(name){nav1(name);if(name==='performance')draw()};
+})();
+</script>
+<style>.hero3d{direction:ltr}</style>
+<style>
+.hero3d{flex-wrap:wrap;justify-content:center;padding:28px 24px;gap:20px;text-align:center}
+.hero3d>div:first-child{flex:1 1 320px}
+.hero3d h2{font-size:clamp(26px,4vw,40px);margin:0 0 16px;line-height:1.3}
+.hero3d p{font-size:clamp(18px,2.6vw,26px);margin:0;line-height:1.8;letter-spacing:.3px;text-wrap:balance}
+</style>
+<style>
+.hero3d{flex-wrap:nowrap;align-items:flex-start;padding:16px;gap:14px;text-align:left}
+#g3d{order:-1;width:100px;height:130px}
+#g3d canvas{width:100px!important;height:130px!important}
+.hero3d>div:first-child{flex:1;min-width:0}
+.hero3d h2{margin:0 0 8px;font-size:clamp(22px,3.4vw,34px)}
+.hero3d p{font-size:clamp(16px,2.2vw,22px)}
+</style>
 </body></html>
